@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Unbounded:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 174 32% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 174 32% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 174 32% 13%;
+    --primary: 16 82% 44%;
+    --primary-foreground: 40 40% 98%;
+    --secondary: 162 38% 91%;
+    --secondary-foreground: 174 35% 17%;
+    --muted: 36 22% 93%;
+    --muted-foreground: 172 12% 36%;
+    --accent: 43 95% 55%;
+    --accent-foreground: 174 35% 14%;
+    --destructive: 0 74% 45%;
+    --destructive-foreground: 40 40% 98%;
+    --border: 32 20% 86%;
+    --input: 32 20% 80%;
+    --ring: 16 82% 44%;
+    --radius: 1rem;
+    --sidebar-background: 40 33% 97%;
+    --sidebar-foreground: 174 32% 13%;
+    --sidebar-primary: 16 82% 44%;
+    --sidebar-primary-foreground: 40 40% 98%;
+    --sidebar-accent: 162 38% 91%;
+    --sidebar-accent-foreground: 174 35% 17%;
+    --sidebar-border: 32 20% 86%;
+    --sidebar-ring: 16 82% 44%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .font-display {
+    font-family: 'Unbounded', 'Nunito', system-ui, sans-serif;
+  }
+  ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+@layer utilities {
+  /* Глубокий хвойный — тёмные секции */
+  .bg-pine {
+    background-color: hsl(172 38% 14%);
+  }
+  .text-cream {
+    color: hsl(40 40% 96%);
+  }
+  /* Следы лап — фоновый паттерн */
+  .paw-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%231c3a32' fill-opacity='0.055'%3E%3Cellipse cx='38' cy='30' rx='8' ry='11' transform='rotate(-18 38 30)'/%3E%3Cellipse cx='60' cy='22' rx='8' ry='11'/%3E%3Cellipse cx='82' cy='30' rx='8' ry='11' transform='rotate(18 82 30)'/%3E%3Cellipse cx='96' cy='52' rx='7' ry='10' transform='rotate(38 96 52)'/%3E%3Cpath d='M64 46c14 0 26 12 26 25 0 9-7 15-15 15-5 0-8-2-11-2s-6 2-11 2c-8 0-15-6-15-15 0-13 12-25 26-25z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .paw-pattern-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23f7f2ea' fill-opacity='0.06'%3E%3Cellipse cx='38' cy='30' rx='8' ry='11' transform='rotate(-18 38 30)'/%3E%3Cellipse cx='60' cy='22' rx='8' ry='11'/%3E%3Cellipse cx='82' cy='30' rx='8' ry='11' transform='rotate(18 82 30)'/%3E%3Cellipse cx='96' cy='52' rx='7' ry='10' transform='rotate(38 96 52)'/%3E%3Cpath d='M64 46c14 0 26 12 26 25 0 9-7 15-15 15-5 0-8-2-11-2s-6 2-11 2c-8 0-15-6-15-15 0-13 12-25 26-25z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* Органичная «капля» для фото */
+  .blob-photo {
+    border-radius: 42% 58% 56% 44% / 46% 42% 58% 54%;
+  }
+}
+
+/* Появление при скролле */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.98);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Плавающие стикеры */
+.float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--sticker-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--sticker-rotate, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .float-soft {
+    animation: none;
+  }
+}
